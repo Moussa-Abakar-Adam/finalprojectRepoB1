@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Production Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h1 { color: #2c3e50; }
+        .report-info { margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>{{ template.name }}</h1>
+    
+    <div class="report-info">
+        <p><strong>Generated:</strong> {{ generated_at }}</p>
+        <p><strong>Parameters:</strong></p>
+        <ul>
+            {% for key, value in params.items %}
+            <li>{{ key }}: {{ value }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <h2>Vineyards</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Size (hectares)</th>
+                <th>Grape Variety</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for vineyard in vineyards %}
+            <tr>
+                <td>{{ vineyard.name }}</td>
+                <td>{{ vineyard.location }}</td>
+                <td>{{ vineyard.size_hectares }}</td>
+                <td>{{ vineyard.grape_variety }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <h2>Harvests</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Vineyard</th>
+                <th>Date</th>
+                <th>Quantity (kg)</th>
+                <th>Sugar Content</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for harvest in harvests %}
+            <tr>
+                <td>{{ harvest.vineyard.name }}</td>
+                <td>{{ harvest.harvest_date }}</td>
+                <td>{{ harvest.quantity_kg }}</td>
+                <td>{{ harvest.sugar_content }}°Brix</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <h2>Fermentation Batches</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Batch Number</th>
+                <th>Start Date</th>
+                <th>Status</th>
+                <th>Target Temperature</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for batch in batches %}
+            <tr>
+                <td>{{ batch.batch_number }}</td>
+                <td>{{ batch.start_date }}</td>
+                <td>{{ batch.get_status_display }}</td>
+                <td>{{ batch.target_temperature }}°C</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
